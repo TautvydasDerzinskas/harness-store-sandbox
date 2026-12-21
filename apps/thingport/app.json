@@ -1,0 +1,12 @@
+{
+  "id": "thingport",
+  "name": "Thingport",
+  "tagline": "Self-hosted library to import, organise and keep your 3D print models.",
+  "description": "Thingport is a self-hosted library that imports, organises, designs, and never loses your favourite 3D print models. This app runs Thingport with its PostgreSQL database and a FlareSolverr helper. Set AUTH_SECRET to a long random string before the first start.",
+  "version": "1.10.1",
+  "image": "ghcr.io/thingport/thingport:1.10.1",
+  "port": 8580,
+  "icon": "https://raw.githubusercontent.com/Thingport/Thingport/main/frontend/public/icon-512.png",
+  "homepage": "https://thingport.net/",
+  "source": "https://github.com/Thingport/Thingport"
+}

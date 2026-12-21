@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=thingport
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a long random string}
+      - POSTGRES_DB=thingport
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thingport"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
+    restart: unless-stopped
+    environment:
+      - LOG_LEVEL=info
+
+  thingport:
+    image: ghcr.io/thingport/thingport:1.10.1
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      - AUTH_SECRET=${AUTH_SECRET:?Set AUTH_SECRET to a long random string}
+      - FILE_STORAGE=/app/storage
+      - DATABASE_URL=postgresql://thingport:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a long random string}@db:5432/thingport?schema=public
+      - FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    depends_on:
+      db:
+        condition: service_healthy
+      flaresolverr:
+        condition: service_started
+    ports:
+      - "8580:8080"
+    volumes:
+      - storage:/app/storage
+
+volumes:
+  db-data:
+  storage:
