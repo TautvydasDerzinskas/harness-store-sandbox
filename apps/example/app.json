@@ -1,0 +1,12 @@
+{
+  "id": "example",
+  "name": "Example",
+  "tagline": "A tiny web server that shows the store's layout.",
+  "description": "Example is the sample app of the Harness Store Sandbox. It serves a static page on port 8080.",
+  "version": "1.27.3",
+  "image": "nginx:1.27.3",
+  "port": 8080,
+  "icon": "https://raw.githubusercontent.com/nginx/nginx/master/docs/html/nginx.png",
+  "homepage": "https://nginx.org",
+  "source": "https://github.com/nginx/nginx"
+}
